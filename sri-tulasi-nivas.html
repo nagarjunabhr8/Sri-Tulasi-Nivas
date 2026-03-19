@@ -761,63 +761,120 @@
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 2px;
       margin-bottom: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid rgba(200, 150, 42, 0.15);
     }
 
     .cal-day-label {
       text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-soft);
-      padding: 8px 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--saffron);
+      padding: 8px 4px;
       letter-spacing: 0.5px;
+      background: var(--cream);
+      border-radius: 4px;
     }
 
     .cal-day {
-      aspect-ratio: 1;
+      aspect-ratio: 1.1;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.15s;
       position: relative;
+      background: #FAFAF8;
+      border: 1px solid rgba(200, 150, 42, 0.08);
     }
 
     .cal-day:hover {
-      background: rgba(200, 150, 42, 0.12);
+      background: rgba(200, 150, 42, 0.08);
+      border-color: rgba(200, 150, 42, 0.2);
+      transform: scale(1.05);
     }
 
     .cal-day.today {
-      background: var(--saffron);
+      background: linear-gradient(135deg, var(--saffron), #D85A30);
       color: white;
       font-weight: 700;
+      border-color: var(--saffron-dark);
+      box-shadow: 0 2px 8px rgba(216, 90, 48, 0.3);
     }
 
     .cal-day.has-event::after {
-      content: '';
+      content: '•';
       position: absolute;
-      bottom: 4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--gold);
+      bottom: 2px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
     }
 
     .cal-day.other-month {
       color: var(--text-soft);
-      opacity: 0.4;
+      opacity: 0.2;
+      background: transparent;
+      border: 1px solid transparent;
     }
 
     .events-list-panel {
-      background: var(--white);
+      background: linear-gradient(135deg, #FAFAF8 0%, var(--cream) 100%);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 24px;
       border: 1px solid rgba(200, 150, 42, 0.15);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .events-list-panel > div {
+      display: contents;
+    }
+
+    .event-card-compact {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(200, 150, 42, 0.2);
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(26, 18, 9, 0.05);
+    }
+
+    .event-card-compact:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(26, 18, 9, 0.12);
+      border-color: rgba(200, 150, 42, 0.4);
+    }
+
+    .event-card-compact .event-date-compact {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .event-card-compact h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 8px 0;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .event-card-compact p {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin: 6px 0;
     }
 
     /* ── PRESIDENT ── */
@@ -1047,6 +1104,12 @@
       margin-top: 5px;
     }
 
+    @media(max-width:1024px) {
+      .section > div[style*="grid-template-columns: 300px"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
     /* ── RESPONSIVE ── */
     @media(max-width:768px) {
       .banner-inner {
@@ -1091,6 +1154,68 @@
       .nav-link {
         padding: 14px 12px;
         font-size: 12px;
+      }
+
+      .cal-grid {
+        padding: 12px;
+        gap: 1px;
+      }
+
+      .cal-day {
+        font-size: 11px;
+        aspect-ratio: 1.2;
+      }
+
+      .events-list-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .cal-header {
+        flex-wrap: wrap;
+      }
+
+      #cal-month-label {
+        font-size: 16px !important;
+      }
+    }
+
+    @media(max-width:480px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .fund-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-form {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 16px 12px;
+      }
+
+      .cal-grid {
+        padding: 8px;
+      }
+
+      .cal-day {
+        font-size: 10px;
+        aspect-ratio: 1;
+      }
+
+      .cal-day-label {
+        font-size: 8px;
+        padding: 4px 2px;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .hero {
+        padding: 24px 16px;
       }
     }
 
@@ -1435,22 +1560,42 @@
     <!-- ══ EVENTS PAGE ══ -->
     <div id="page-events" class="page">
       <div class="hero">
-        <h2>Events</h2>
-        <p>Telugu Calendar — Telangana & Andhra Pradesh</p>
+        <h2>Events Calendar</h2>
+        <p>🌍 Andhra Pradesh • Telangana • National Festivals & Observances</p>
+        <div class="hero-badges" style="margin-top: 16px;">
+          <span class="badge badge-gold">📅 2026 Calendar</span>
+          <span class="badge badge-green">✓ Regional Events</span>
+          <span class="badge badge-gold">🎊 Festivals & Holidays</span>
+        </div>
       </div>
       <div class="section">
-        <div id="events-sub-title" class="section-title">All Upcoming Events</div>
-        <div class="divider"></div>
-        <div class="cal-header">
-          <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
-          <span id="cal-month-label"
-            style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;"></span>
-          <button class="cal-nav" onclick="changeMonth(1)">›</button>
-        </div>
-        <div class="cal-grid" id="calendar-grid"></div>
-        <div class="events-list-panel" id="events-list-panel">
-          <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Telugu Calendar Events — 2026</div>
-          <div id="events-list"></div>
+        <div style="display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start;">
+          <!-- Mini Calendar -->
+          <div style="position: sticky; top: 120px;">
+            <div class="section-title" style="font-size: 18px; margin-bottom: 12px;">📆 Select Month</div>
+            <div class="cal-header" style="margin-bottom: 16px; flex-direction: column; align-items: center;">
+              <button class="cal-nav" onclick="changeMonth(-1)">‹ Previous</button>
+              <span id="cal-month-label" style="font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin: 12px 0;"></span>
+              <button class="cal-nav" onclick="changeMonth(1)">Next ›</button>
+            </div>
+            <div class="cal-grid" id="calendar-grid" style="grid-template-columns: repeat(7, 1fr); gap: 1px; padding: 12px;"></div>
+            <div style="background: var(--cream); border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 11px; color: var(--text-soft);">
+              <p><strong>🎨 Legend:</strong></p>
+              <p>🟡 = Has event</p>
+              <p>🔴 = Today</p>
+            </div>
+          </div>
+          
+          <!-- Events List -->
+          <div>
+            <div class="section-title" style="margin-bottom: 12px;">🎊 Upcoming Festivals & Events</div>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+            <div class="events-list-panel" id="events-list-panel">
+              <div style="grid-column: 1/-1; font-size:14px;font-weight:600;margin-bottom:4px;color: var(--text-dark);">📅 All Festivals & Events — 2026</div>
+              <div style="grid-column: 1/-1; font-size:12px;color: var(--text-soft);margin-bottom:16px;">Featuring traditions from Andhra Pradesh, Telangana, and National celebrations</div>
+              <div id="events-list" style="grid-column: 1/-1;"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2038,18 +2183,40 @@
     var calDate = new Date(2026, 2, 1);
 
     var teluguEvents = {
-      '2026-3-30': 'Ugadi 2026 🌸',
-      '2026-4-14': 'Sri Rama Navami 🪷',
-      '2026-4-29': 'Hanuman Jayanti',
-      '2026-5-9': 'Parashurama Jayanti',
-      '2026-6-6': 'Vat Purnima',
-      '2026-8-9': 'Raksha Bandhan',
-      '2026-8-16': 'Krishna Janmashtami 🎺',
-      '2026-9-4': 'Vinayaka Chavithi 🐘',
-      '2026-10-1': 'Dussehra / Navratri begins 🎊',
-      '2026-10-20': 'Diwali 🪔',
-      '2026-11-1': 'Kartika Pournami',
-      '2026-1-14': 'Sankranti 🪁'
+      '2026-1-14': { name: 'Makar Sankranti 🪁', desc: 'Festival of kites & harvest', cat: 'festivals', region: 'AP/TG' },
+      '2026-1-26': { name: 'Republic Day 🇮🇳', desc: 'National holiday', cat: 'national', region: 'India' },
+      '2026-3-8': { name: 'Maha Shivaratri 🕉️', desc: 'Dedicated to Lord Shiva', cat: 'festivals', region: 'AP/TG' },
+      '2026-3-29': { name: 'Holi 🎨', desc: 'Festival of colors', cat: 'community', region: 'AP/TG' },
+      '2026-3-30': { name: 'Ugadi Habba 2026 🌸', desc: 'Telugu New Year celebration', cat: 'festivals', region: 'AP/TG' },
+      '2026-4-2': { name: 'Gudi Padwa 🎌', desc: 'Marathi New Year', cat: 'festivals', region: 'AP' },
+      '2026-4-10': { name: 'Good Friday 🕯️', desc: 'Christian festival', cat: 'festivals', region: 'National' },
+      '2026-4-13': { name: 'Rama Navami Eve', desc: 'Preparation for Sri Rama Navami', cat: 'festivals', region: 'AP/TG' },
+      '2026-4-14': { name: 'Sri Rama Navami 🪷', desc: 'Birth of Lord Rama', cat: 'festivals', region: 'AP/TG' },
+      '2026-4-21': { name: 'Eid-ul-Fitr 🌙', desc: 'End of Ramadan', cat: 'festivals', region: 'National' },
+      '2026-4-29': { name: 'Hanuman Jayanti 🐵', desc: 'Birth of Lord Hanuman', cat: 'festivals', region: 'AP/TG' },
+      '2026-5-15': { name: 'Summer Vacation Begins', desc: 'Children activities season', cat: 'community', region: 'Schools' },
+      '2026-6-21': { name: 'Summer Solstice 🌞', desc: 'Longest day of the year', cat: 'seasonal', region: 'National' },
+      '2026-7-17': { name: 'Eid-ul-Adha 🐑', desc: 'Festival of sacrifice', cat: 'festivals', region: 'National' },
+      '2026-8-15': { name: 'Independence Day 🇮🇳', desc: 'National holiday', cat: 'national', region: 'India' },
+      '2026-8-16': { name: 'Krishna Janmashtami 🎺', desc: 'Birth of Lord Krishna', cat: 'festivals', region: 'AP/TG' },
+      '2026-8-31': { name: 'Janmashtami Celebrations 🎉', desc: 'Continued festivities', cat: 'community', region: 'AP/TG' },
+      '2026-9-4': { name: 'Vinayaka Chavithi 🐘', desc: 'Ganesha worship festival', cat: 'festivals', region: 'AP/TG' },
+      '2026-9-12': { name: 'Rishi Panchami', desc: 'Dedicated to ancient sages', cat: 'festivals', region: 'AP/TG' },
+      '2026-9-16': { name: 'Milad-un-Nabi 🌙', desc: 'Prophet\'s birthday', cat: 'festivals', region: 'National' },
+      '2026-9-22': { name: 'Autumnal Equinox 🍂', desc: 'First day of autumn', cat: 'seasonal', region: 'National' },
+      '2026-10-1': { name: 'Navratri Begins 🎊', desc: 'Nine-day festival', cat: 'festivals', region: 'AP/TG' },
+      '2026-10-2': { name: 'Saraswati Puja 📚', desc: 'Goddess of wisdom worship', cat: 'festivals', region: 'AP' },
+      '2026-10-11': { name: 'Dussehra 🎊', desc: 'Victory over evil', cat: 'festivals', region: 'AP/TG' },
+      '2026-10-20': { name: 'Diwali 🪔', desc: 'Festival of lights', cat: 'seasonal', region: 'AP/TG' },
+      '2026-10-22': { name: 'Govardhan Puja 🏔️', desc: 'Worshipping mount Govardhan', cat: 'festivals', region: 'AP/TG' },
+      '2026-10-23': { name: 'Bhai Dooj 👭', desc: 'Bond between siblings', cat: 'festivals', region: 'AP/TG' },
+      '2026-11-1': { name: 'Kartika Pournami 🌕', desc: 'Full moon in Kartika', cat: 'festivals', region: 'AP/TG' },
+      '2026-11-8': { name: 'Mrigashirsha Nakshatra 🌟', desc: 'Auspicious day', cat: 'festivals', region: 'AP/TG' },
+      '2026-11-22': { name: 'Winter Solstice 🌙', desc: 'Shortest day of the year', cat: 'seasonal', region: 'National' },
+      '2026-12-25': { name: 'Christmas 🎄', desc: 'Christian festival', cat: 'festivals', region: 'National' },
+      '2026-12-31': { name: 'New Year\'s Eve 🎆', desc: 'Year-end celebration', cat: 'seasonal', region: 'National' },
+      '2026-2-28': { name: 'Telangana Formation Day 🇮🇳', desc: 'State day celebration', cat: 'national', region: 'TG' },
+      '2026-4-1': { name: 'Andhra Pradesh Founding Day 🇮🇳', desc: 'State day celebration', cat: 'national', region: 'AP' }
     };
 
     function showPage(page, sub) {
@@ -2077,9 +2244,6 @@
       }
 
       if (page === 'events') {
-        var el = document.getElementById('events-sub-title');
-        var labels = { 'community': 'Community Gatherings', 'festivals': 'Festivals & Cultural', 'sports': 'Sports & Fitness', 'workshops': 'Workshops & Classes', 'children': 'Children\'s Activities', 'announcements': 'Announcements', 'clubhouse': 'Clubhouse Events', 'charity': 'Charity & Volunteering', 'seasonal': 'Seasonal Celebrations', 'committees': 'Resident Committees' };
-        el.textContent = labels[sub] || 'All Upcoming Events';
         renderCalendar();
         renderEventsList(sub);
       }
@@ -2159,20 +2323,67 @@
 
     function renderEventsList(filter) {
       var list = document.getElementById('events-list');
-      var allEvents = [
-        { date: '30 March 2026', name: 'Ugadi Habba 2026 🌸', cat: 'festivals', tag: 'Festival', color: '#FEF3E2', tc: '#8B5E00' },
-        { date: '14 April 2026', name: 'Sri Rama Navami 🪷', cat: 'festivals', tag: 'Cultural', color: '#E6F4EC', tc: '#1E6E3A' },
-        { date: '29 April 2026', name: 'Hanuman Jayanti', cat: 'festivals', tag: 'Festival', color: '#FEF3E2', tc: '#8B5E00' },
-        { date: '16 August 2026', name: 'Krishna Janmashtami 🎺', cat: 'festivals', tag: 'Festival', color: '#FEF3E2', tc: '#8B5E00' },
-        { date: '4 September 2026', name: 'Vinayaka Chavithi 🐘', cat: 'community', tag: 'Community', color: '#EEF2FF', tc: '#3730A3' },
-        { date: '20 October 2026', name: 'Diwali 🪔', cat: 'seasonal', tag: 'Seasonal', color: '#FFFBEB', tc: '#92400E' },
-        { date: '20 April 2026', name: 'Monthly Committee Meeting', cat: 'committees', tag: 'Meeting', color: '#EEF2FF', tc: '#3730A3' },
-        { date: '15 May 2026', name: 'Summer Kids Sports Day 🏏', cat: 'sports', tag: 'Sports', color: '#F0FFF4', tc: '#065F46' },
-      ];
+      var allEvents = [];
+      
+      // Build events array from teluguEvents
+      for (var key in teluguEvents) {
+        var evt = teluguEvents[key];
+        var parts = key.split('-');
+        var dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+        var day = dateObj.toLocaleString('en-US', { weekday: 'short' });
+        var dateStr = day + ', ' + dateObj.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        
+        allEvents.push({
+          dateKey: key,
+          date: dateStr,
+          name: evt.name,
+          desc: evt.desc,
+          cat: evt.cat,
+          region: evt.region,
+          tag: evt.cat.charAt(0).toUpperCase() + evt.cat.slice(1),
+          color: getEventColor(evt.cat),
+          textColor: getEventTextColor(evt.cat)
+        });
+      }
+      
+      // Sort by date
+      allEvents.sort(function(a, b) {
+        return new Date(a.dateKey) - new Date(b.dateKey);
+      });
+      
       var filtered = filter ? allEvents.filter(function (e) { return e.cat === filter; }) : allEvents;
-      list.innerHTML = filtered.length === 0 ? '<p style="color:var(--text-soft);font-size:13px;">No events in this category yet.</p>' : filtered.map(function (e) {
-        return '<div class="event-item"><div class="event-info" style="padding:0;"><h4>' + e.name + '</h4><p>' + e.date + '</p><span class="event-tag" style="background:' + e.color + ';color:' + e.tc + ';">' + e.tag + '</span></div></div>';
-      }).join('');
+      
+      if (filtered.length === 0) {
+        list.innerHTML = '<div style="grid-column: 1/-1; padding: 32px; text-align: center; color: var(--text-soft);"><p style="font-size: 14px; margin-bottom: 8px;">📭 No events in this category yet.</p><p style="font-size: 12px;">Check back soon for announcements!</p></div>';
+      } else {
+        list.innerHTML = filtered.map(function (e, i) {
+          return '<div class="event-card-compact"><div class="event-date-compact">' + e.region + '</div><div style="display:flex; justify-content: space-between; align-items: flex-start;"><div style="flex:1;"><h4>' + e.name + '</h4><p>' + e.desc + '</p></div></div><div style="margin-top: 10px; display:flex; gap: 8px; align-items: center;"><span class="event-tag" style="background:' + e.color + '; color:' + e.textColor + '; padding: 4px 10px; font-size: 11px; border-radius: 12px;">' + e.tag + '</span><span style="font-size: 11px; color: var(--text-soft);">' + e.date + '</span></div></div>';
+        }).join('');
+      }
+    }
+    
+    function getEventColor(category) {
+      var colors = {
+        'festivals': '#FEF3E2',
+        'national': '#E6F4EC',
+        'community': '#EEF2FF',
+        'seasonal': '#FFFBEB',
+        'workshops': '#F0FFF4',
+        'sports': '#FFF0F0'
+      };
+      return colors[category] || '#F5EDD8';
+    }
+    
+    function getEventTextColor(category) {
+      var colors = {
+        'festivals': '#8B5E00',
+        'national': '#1E6E3A',
+        'community': '#3730A3',
+        'seasonal': '#92400E',
+        'workshops': '#065F46',
+        'sports': '#9B2020'
+      };
+      return colors[category] || '#4A3C28';
     }
 
     // ── BALANCE SHEET ──
